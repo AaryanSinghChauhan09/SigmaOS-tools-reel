@@ -9,7 +9,7 @@ pub enum CameraPosition {
     TopRight,
     /// Bottom-left.
     BottomLeft,
-    /// Bottom-right (default for Omarchy).
+    /// Bottom-right (default for SigmaOS).
     BottomRight,
 }
 

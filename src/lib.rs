@@ -1,6 +1,6 @@
 //! SigmaOS tools-omareel component.
 //!
-//! Rust implementation of `omacom/omareel`: screen recordings that look
+//! Rust implementation of `AaryanSinghChauhan09/omareel`: screen recordings that look
 //! great — a screen recorder/editor with synthetic cursor, auto-zooms,
 //! and camera bubble (upstream: Rust + C++/Qt).
 //!

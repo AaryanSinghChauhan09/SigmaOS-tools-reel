@@ -3,8 +3,8 @@ name = "SigmaOS-tools-omareel"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools omareel - Screen recording engine (omacom/omareel parity)"
-upstream = ["https://github.com/omacom/omareel"]
+description = "SigmaOS Tools omareel - Screen recording engine (AaryanSinghChauhan09/omareel parity)"
+upstream = ["https://github.com/AaryanSinghChauhan09/omareel"]
 
 [contract]
 provides = ["timeline-model", "zoom-keyframes", "ffmpeg-render-plan"]
