@@ -1,17 +1,13 @@
 [package]
-name = "sigmaos-tools-omareel"
+name = "sigmaos-tools-reel"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 description = "SigmaOS tools-reel component"
 
 [lib]
-name = "sigmaos_tools_omareel"
+name = "sigmaos_tools_reel"
 path = "src/lib.rs"
-
-[[bin]]
-name = "omareel"
-path = "src/main.rs"
 
 [dependencies]
 thiserror = "1"

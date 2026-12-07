@@ -1,5 +1,5 @@
 [component]
-name = "SigmaOS-tools-omareel"
+name = "SigmaOS-tools-reel"
 tier = 2
 stability = "beta"
 language = "rust"

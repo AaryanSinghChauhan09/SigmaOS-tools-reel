@@ -1,4 +1,4 @@
-//! Error types for the omareel component.
+//! Error types for the tools-reel component.
 
 /// Errors in timeline/render planning.
 #[derive(Debug, thiserror::Error)]

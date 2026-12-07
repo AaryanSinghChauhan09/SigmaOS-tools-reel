@@ -1,6 +1,6 @@
-//! omareel — screen recording editor CLI (render-plan front-end).
+//! sigmaos-tools-reel — screen recording editor CLI (render-plan front-end).
 
-use sigmaos_tools_omareel::{
+use sigmaos_tools_reel::{
     plan_render, Clip, ClipKind, RenderSettings, Timeline, TrackKind, VideoClip,
 };
 
@@ -21,12 +21,12 @@ fn main() {
     .unwrap();
     match plan_render(&tl, &RenderSettings::default(), "out.mp4") {
         Ok(p) => {
-            println!("omareel: {}", p.summary);
+            println!("sigmaos-tools-reel: {}", p.summary);
             println!("inputs: {:?}", p.inputs);
             println!("filter: {}", p.filter_graph);
         }
         Err(e) => {
-            eprintln!("omareel: {e}");
+            eprintln!("sigmaos-tools-reel: {e}");
             std::process::exit(1);
         }
     }

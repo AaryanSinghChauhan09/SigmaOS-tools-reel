@@ -1,6 +1,6 @@
-//! Integration tests for sigmaos-tools-omareel.
+//! Integration tests for sigmaos-tools-reel.
 
-use sigmaos_tools_omareel::*;
+use sigmaos_tools_reel::*;
 
 fn tl() -> Timeline {
     let mut t = Timeline::new();
