@@ -78,8 +78,13 @@ mod tests {
     #[test]
     fn test_clip_bounds() {
         let c = Clip::Video(VideoClip {
-            id: 1, source: "s.mp4".into(), start: 5.0, duration: 10.0,
-            in_point: 0.0, kind: ClipKind::Screen, volume: 1.0,
+            id: 1,
+            source: "s.mp4".into(),
+            start: 5.0,
+            duration: 10.0,
+            in_point: 0.0,
+            kind: ClipKind::Screen,
+            volume: 1.0,
         });
         assert_eq!(c.start(), 5.0);
         assert_eq!(c.end(), 15.0);

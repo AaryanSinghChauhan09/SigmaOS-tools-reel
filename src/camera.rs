@@ -56,9 +56,10 @@ impl CameraBubble {
             CameraPosition::TopLeft => (m, m),
             CameraPosition::TopRight => (frame_w.saturating_sub(bw + m), m),
             CameraPosition::BottomLeft => (m, frame_h.saturating_sub(bh + m)),
-            CameraPosition::BottomRight => {
-                (frame_w.saturating_sub(bw + m), frame_h.saturating_sub(bh + m))
-            }
+            CameraPosition::BottomRight => (
+                frame_w.saturating_sub(bw + m),
+                frame_h.saturating_sub(bh + m),
+            ),
         }
     }
 }

@@ -18,13 +18,18 @@ pub struct PreviewOpts {
 
 impl Default for PreviewOpts {
     fn default() -> Self {
-        Self { width: 80, secs_per_cell: 1.0 }
+        Self {
+            width: 80,
+            secs_per_cell: 1.0,
+        }
     }
 }
 
 /// Render the timeline as ASCII lines.
 pub fn render_timeline(timeline: &Timeline, playhead: f64, opts: &PreviewOpts) -> Vec<String> {
-    let duration = timeline.duration().max(opts.width as f64 * opts.secs_per_cell);
+    let duration = timeline
+        .duration()
+        .max(opts.width as f64 * opts.secs_per_cell);
     let mut lines = Vec::new();
     // Time ruler.
     lines.push(ruler(duration, opts));
@@ -59,7 +64,12 @@ fn ruler(duration: f64, opts: &PreviewOpts) -> String {
     s
 }
 
-fn render_track(track: &crate::timeline::Track, playhead: f64, duration: f64, opts: &PreviewOpts) -> String {
+fn render_track(
+    track: &crate::timeline::Track,
+    playhead: f64,
+    duration: f64,
+    opts: &PreviewOpts,
+) -> String {
     let label = match track.kind {
         TrackKind::Screen => "screen",
         TrackKind::Camera => "camera",
@@ -104,7 +114,11 @@ pub fn summary_json(timeline: &Timeline) -> String {
             TrackKind::Audio => "audio",
             TrackKind::Zoom => "zoom",
         };
-        out.push_str(&format!("{{\"kind\":\"{}\",\"clips\":{}}}", kind, t.clips.len()));
+        out.push_str(&format!(
+            "{{\"kind\":\"{}\",\"clips\":{}}}",
+            kind,
+            t.clips.len()
+        ));
     }
     out.push_str("]}");
     out
@@ -117,10 +131,19 @@ mod tests {
 
     fn tl() -> Timeline {
         let mut t = Timeline::new();
-        t.add_clip(TrackKind::Screen, Clip::Video(VideoClip {
-            id: 1, source: "s.mp4".into(), start: 0.0, duration: 10.0,
-            in_point: 0.0, kind: ClipKind::Screen, volume: 1.0,
-        })).unwrap();
+        t.add_clip(
+            TrackKind::Screen,
+            Clip::Video(VideoClip {
+                id: 1,
+                source: "s.mp4".into(),
+                start: 0.0,
+                duration: 10.0,
+                in_point: 0.0,
+                kind: ClipKind::Screen,
+                volume: 1.0,
+            }),
+        )
+        .unwrap();
         t
     }
 

@@ -13,7 +13,11 @@ pub struct ZoomRegion {
 
 impl Default for ZoomRegion {
     fn default() -> Self {
-        Self { cx: 0.5, cy: 0.5, zoom: 1.0 }
+        Self {
+            cx: 0.5,
+            cy: 0.5,
+            zoom: 1.0,
+        }
     }
 }
 
@@ -30,7 +34,11 @@ pub struct ZoomKeyframe {
 
 impl Default for ZoomKeyframe {
     fn default() -> Self {
-        Self { time: 0.0, region: ZoomRegion::default(), transition: 0.3 }
+        Self {
+            time: 0.0,
+            region: ZoomRegion::default(),
+            transition: 0.3,
+        }
     }
 }
 
@@ -93,7 +101,11 @@ pub fn auto_zoom(activity: &[(f64, f64, f64)], zoom_level: f64) -> Vec<ZoomKeyfr
         if t - last_t > 2.0 {
             kfs.push(ZoomKeyframe {
                 time: t,
-                region: ZoomRegion { cx: x, cy: y, zoom: zoom_level },
+                region: ZoomRegion {
+                    cx: x,
+                    cy: y,
+                    zoom: zoom_level,
+                },
                 transition: 0.4,
             });
             last_t = t;
@@ -109,8 +121,24 @@ mod tests {
     #[test]
     fn test_zoom_at_interpolates() {
         let kfs = vec![
-            ZoomKeyframe { time: 0.0, region: ZoomRegion { cx: 0.5, cy: 0.5, zoom: 1.0 }, transition: 0.0 },
-            ZoomKeyframe { time: 10.0, region: ZoomRegion { cx: 0.2, cy: 0.3, zoom: 2.0 }, transition: 0.0 },
+            ZoomKeyframe {
+                time: 0.0,
+                region: ZoomRegion {
+                    cx: 0.5,
+                    cy: 0.5,
+                    zoom: 1.0,
+                },
+                transition: 0.0,
+            },
+            ZoomKeyframe {
+                time: 10.0,
+                region: ZoomRegion {
+                    cx: 0.2,
+                    cy: 0.3,
+                    zoom: 2.0,
+                },
+                transition: 0.0,
+            },
         ];
         let mid = zoom_at(&kfs, 5.0);
         assert!((mid.cx - 0.35).abs() < 0.01);
@@ -122,7 +150,11 @@ mod tests {
     #[test]
     fn test_auto_zoom() {
         let activity = vec![
-            (0.0, 0.5, 0.5), (1.0, 0.6, 0.5), (5.0, 0.2, 0.3), (6.0, 0.2, 0.3), (12.0, 0.8, 0.7),
+            (0.0, 0.5, 0.5),
+            (1.0, 0.6, 0.5),
+            (5.0, 0.2, 0.3),
+            (6.0, 0.2, 0.3),
+            (12.0, 0.8, 0.7),
         ];
         let kfs = auto_zoom(&activity, 2.0);
         assert!(kfs.len() >= 2); // initial + at least one zoom

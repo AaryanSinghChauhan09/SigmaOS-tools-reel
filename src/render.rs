@@ -7,7 +7,7 @@
 use crate::camera::CameraBubble;
 use crate::clip::{Clip, ClipKind};
 use crate::timeline::{Timeline, TrackKind};
-use crate::zoom::{ZoomKeyframe, zoom_at};
+use crate::zoom::{zoom_at, ZoomKeyframe};
 use crate::OmareelError;
 
 /// Output render settings.
@@ -69,13 +69,15 @@ pub fn plan_render(
     if duration <= 0.0 {
         return Err(OmareelError::Render("empty timeline".into()));
     }
-    let screen = timeline.track(TrackKind::Screen)
+    let screen = timeline
+        .track(TrackKind::Screen)
         .and_then(|t| t.clips.first());
     let screen_clip = match screen {
         Some(Clip::Video(v)) => v.clone(),
         _ => return Err(OmareelError::Render("no screen video clip".into())),
     };
-    let camera_clip = timeline.track(TrackKind::Camera)
+    let camera_clip = timeline
+        .track(TrackKind::Camera)
         .and_then(|t| t.clips.first())
         .and_then(|c| match c {
             Clip::Video(v) if v.kind == ClipKind::Camera => Some(v.clone()),
@@ -102,10 +104,7 @@ pub fn plan_render(
             .iter()
             .map(|k| k.region.zoom)
             .fold(1.0, f64::max);
-        screen_chain.push_str(&format!(
-            "iw*{z}:ih*{z}",
-            z = max_zoom
-        ));
+        screen_chain.push_str(&format!("iw*{z}:ih*{z}", z = max_zoom));
         // crop to output size centered.
         screen_chain.push_str(&format!(
             ",crop={w}:{h}",
@@ -167,7 +166,10 @@ pub fn plan_render(
     let audio_out = if audio_inputs.len() > 1 {
         filter_parts.push(format!(
             "{}amix=inputs={}:duration=longest[aout]",
-            audio_inputs.iter().map(|l| format!("[{l}]")).collect::<String>(),
+            audio_inputs
+                .iter()
+                .map(|l| format!("[{l}]"))
+                .collect::<String>(),
             audio_inputs.len()
         ));
         "aout"
@@ -209,8 +211,13 @@ mod tests {
         tl.add_clip(
             TrackKind::Screen,
             Clip::Video(VideoClip {
-                id: 1, source: "screen.mp4".into(), start: 0.0, duration: 30.0,
-                in_point: 5.0, kind: ClipKind::Screen, volume: 1.0,
+                id: 1,
+                source: "screen.mp4".into(),
+                start: 0.0,
+                duration: 30.0,
+                in_point: 5.0,
+                kind: ClipKind::Screen,
+                volume: 1.0,
             }),
         )
         .unwrap();
@@ -219,7 +226,12 @@ mod tests {
 
     #[test]
     fn test_basic_plan() {
-        let plan = plan_render(&timeline_with_screen(), &RenderSettings::default(), "out.mp4").unwrap();
+        let plan = plan_render(
+            &timeline_with_screen(),
+            &RenderSettings::default(),
+            "out.mp4",
+        )
+        .unwrap();
         assert!(plan.filter_graph.contains("trim=start=5"));
         assert!(plan.filter_graph.contains("scale=1920:1080"));
         assert!(plan.inputs.contains(&"screen.mp4".to_string()));
@@ -231,8 +243,13 @@ mod tests {
         tl.add_clip(
             TrackKind::Camera,
             Clip::Video(VideoClip {
-                id: 2, source: "cam.mp4".into(), start: 0.0, duration: 30.0,
-                in_point: 0.0, kind: ClipKind::Camera, volume: 0.8,
+                id: 2,
+                source: "cam.mp4".into(),
+                start: 0.0,
+                duration: 30.0,
+                in_point: 0.0,
+                kind: ClipKind::Camera,
+                volume: 0.8,
             }),
         )
         .unwrap();
@@ -247,7 +264,11 @@ mod tests {
         let mut s = RenderSettings::default();
         s.zoom_keyframes = vec![ZoomKeyframe {
             time: 5.0,
-            region: crate::zoom::ZoomRegion { cx: 0.5, cy: 0.5, zoom: 2.0 },
+            region: crate::zoom::ZoomRegion {
+                cx: 0.5,
+                cy: 0.5,
+                zoom: 2.0,
+            },
             transition: 0.3,
         }];
         let plan = plan_render(&timeline_with_screen(), &s, "out.mp4").unwrap();

@@ -37,9 +37,18 @@ impl Timeline {
     pub fn new() -> Self {
         Self {
             tracks: vec![
-                Track { kind: TrackKind::Screen, clips: Vec::new() },
-                Track { kind: TrackKind::Camera, clips: Vec::new() },
-                Track { kind: TrackKind::Audio, clips: Vec::new() },
+                Track {
+                    kind: TrackKind::Screen,
+                    clips: Vec::new(),
+                },
+                Track {
+                    kind: TrackKind::Camera,
+                    clips: Vec::new(),
+                },
+                Track {
+                    kind: TrackKind::Audio,
+                    clips: Vec::new(),
+                },
             ],
         }
     }
@@ -61,7 +70,9 @@ impl Timeline {
             }
         }
         track.clips.push(clip);
-        track.clips.sort_by(|a, b| a.start().partial_cmp(&b.start()).unwrap());
+        track
+            .clips
+            .sort_by(|a, b| a.start().partial_cmp(&b.start()).unwrap());
         Ok(())
     }
 
@@ -77,7 +88,6 @@ impl Timeline {
     pub fn track(&self, kind: TrackKind) -> Option<&Track> {
         self.tracks.iter().find(|t| t.kind == kind)
     }
-
 }
 
 impl Default for TrackKind {
@@ -97,8 +107,13 @@ mod tests {
         tl.add_clip(
             TrackKind::Screen,
             Clip::Video(VideoClip {
-                id: 1, source: "a.mp4".into(), start: 0.0, duration: 10.0,
-                in_point: 0.0, kind: ClipKind::Screen, volume: 1.0,
+                id: 1,
+                source: "a.mp4".into(),
+                start: 0.0,
+                duration: 10.0,
+                in_point: 0.0,
+                kind: ClipKind::Screen,
+                volume: 1.0,
             }),
         )
         .unwrap();
@@ -112,8 +127,13 @@ mod tests {
             tl.add_clip(
                 TrackKind::Screen,
                 Clip::Video(VideoClip {
-                    id, source: "x.mp4".into(), start, duration: 10.0,
-                    in_point: 0.0, kind: ClipKind::Screen, volume: 1.0,
+                    id,
+                    source: "x.mp4".into(),
+                    start,
+                    duration: 10.0,
+                    in_point: 0.0,
+                    kind: ClipKind::Screen,
+                    volume: 1.0,
                 }),
             )
             .unwrap_or(());
