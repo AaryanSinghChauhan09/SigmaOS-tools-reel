@@ -4,10 +4,19 @@ use sigmaos_tools_omareel::*;
 
 fn tl() -> Timeline {
     let mut t = Timeline::new();
-    t.add_clip(TrackKind::Screen, Clip::Video(VideoClip {
-        id: 1, source: "s.mp4".into(), start: 0.0, duration: 20.0,
-        in_point: 2.0, kind: ClipKind::Screen, volume: 1.0,
-    })).unwrap();
+    t.add_clip(
+        TrackKind::Screen,
+        Clip::Video(VideoClip {
+            id: 1,
+            source: "s.mp4".into(),
+            start: 0.0,
+            duration: 20.0,
+            in_point: 2.0,
+            kind: ClipKind::Screen,
+            volume: 1.0,
+        }),
+    )
+    .unwrap();
     t
 }
 
@@ -26,8 +35,24 @@ fn test_render_plan_basic() {
 #[test]
 fn test_zoom_interpolation() {
     let kfs = vec![
-        ZoomKeyframe { time: 0.0, region: ZoomRegion { cx: 0.5, cy: 0.5, zoom: 1.0 }, transition: 0.0 },
-        ZoomKeyframe { time: 10.0, region: ZoomRegion { cx: 0.3, cy: 0.4, zoom: 2.5 }, transition: 0.0 },
+        ZoomKeyframe {
+            time: 0.0,
+            region: ZoomRegion {
+                cx: 0.5,
+                cy: 0.5,
+                zoom: 1.0,
+            },
+            transition: 0.0,
+        },
+        ZoomKeyframe {
+            time: 10.0,
+            region: ZoomRegion {
+                cx: 0.3,
+                cy: 0.4,
+                zoom: 2.5,
+            },
+            transition: 0.0,
+        },
     ];
     let z = zoom_at(&kfs, 5.0);
     assert!((z.zoom - 1.75).abs() < 0.01);
