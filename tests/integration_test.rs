@@ -29,7 +29,7 @@ fn test_timeline_duration() {
 fn test_render_plan_basic() {
     let plan = plan_render(&tl(), &RenderSettings::default(), "out.mp4").unwrap();
     assert!(plan.filter_graph.contains("trim"));
-    assert!(plan.filter_graph.contains("amix") == false); // single audio
+    assert!(!plan.filter_graph.contains("amix")); // single audio
 }
 
 #[test]

@@ -4,9 +4,10 @@ use crate::clip::Clip;
 use crate::OmareelError;
 
 /// Track kind.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum TrackKind {
     /// Screen video track.
+    #[default]
     Screen,
     /// Camera overlay track.
     Camera,
@@ -87,12 +88,6 @@ impl Timeline {
     /// Get track by kind.
     pub fn track(&self, kind: TrackKind) -> Option<&Track> {
         self.tracks.iter().find(|t| t.kind == kind)
-    }
-}
-
-impl Default for TrackKind {
-    fn default() -> Self {
-        TrackKind::Screen
     }
 }
 

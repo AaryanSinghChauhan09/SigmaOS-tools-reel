@@ -53,7 +53,7 @@ fn ruler(duration: f64, opts: &PreviewOpts) -> String {
     let mut s = String::new();
     for i in 0..opts.width {
         let t = i as f64 * opts.secs_per_cell;
-        if (t as u64) % 10 == 0 && (t as u64) % opts.secs_per_cell as u64 == 0 {
+        if (t as u64).is_multiple_of(10) && (t as u64).is_multiple_of(opts.secs_per_cell as u64) {
             s.push_str(&format!("{}", (t as u64) % 10));
         } else if t < duration {
             s.push('─');
@@ -67,7 +67,7 @@ fn ruler(duration: f64, opts: &PreviewOpts) -> String {
 fn render_track(
     track: &crate::timeline::Track,
     playhead: f64,
-    duration: f64,
+    _duration: f64,
     opts: &PreviewOpts,
 ) -> String {
     let label = match track.kind {

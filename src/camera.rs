@@ -42,7 +42,7 @@ impl Default for CameraBubble {
 
 impl CameraBubble {
     /// Bubble width/height in pixels for a frame size.
-    pub fn pixel_size(&self, frame_w: u32, frame_h: u32) -> (u32, u32) {
+    pub fn pixel_size(&self, _frame_w: u32, frame_h: u32) -> (u32, u32) {
         let side = (frame_h as f64 * self.size_frac) as u32;
         // 4:3 aspect typical webcam.
         (side * 4 / 3, side)

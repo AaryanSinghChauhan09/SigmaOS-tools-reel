@@ -163,7 +163,7 @@ pub fn plan_render(
         ));
         audio_inputs.push("a1".to_string());
     }
-    let audio_out = if audio_inputs.len() > 1 {
+    let _audio_out = if audio_inputs.len() > 1 {
         filter_parts.push(format!(
             "{}amix=inputs={}:duration=longest[aout]",
             audio_inputs
