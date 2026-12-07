@@ -261,16 +261,18 @@ mod tests {
 
     #[test]
     fn test_zoom_plan() {
-        let mut s = RenderSettings::default();
-        s.zoom_keyframes = vec![ZoomKeyframe {
-            time: 5.0,
-            region: crate::zoom::ZoomRegion {
-                cx: 0.5,
-                cy: 0.5,
-                zoom: 2.0,
-            },
-            transition: 0.3,
-        }];
+        let s = RenderSettings {
+            zoom_keyframes: vec![ZoomKeyframe {
+                time: 5.0,
+                region: crate::zoom::ZoomRegion {
+                    cx: 0.5,
+                    cy: 0.5,
+                    zoom: 2.0,
+                },
+                transition: 0.3,
+            }],
+            ..Default::default()
+        };
         let plan = plan_render(&timeline_with_screen(), &s, "out.mp4").unwrap();
         assert!(plan.filter_graph.contains("crop=1920:1080"));
     }

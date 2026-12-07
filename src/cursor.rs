@@ -33,6 +33,7 @@ pub enum CursorMode {
 pub struct SyntheticCursor {
     /// Current position in normalized frame coords (0-1).
     pub x: f64,
+    /// Vertical position in normalized frame coords (0-1).
     pub y: f64,
     /// Current style.
     pub style: CursorStyle,
@@ -83,8 +84,10 @@ mod tests {
 
     #[test]
     fn test_activity_visibility() {
-        let mut c = SyntheticCursor::default();
-        c.mode = CursorMode::OnActivity;
+        let mut c = SyntheticCursor {
+            mode: CursorMode::OnActivity,
+            ..Default::default()
+        };
         c.move_to(0.2, 0.3, 10.0);
         assert!(c.visible_at(10.5));
         assert!(!c.visible_at(12.0)); // >1.5s later

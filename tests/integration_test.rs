@@ -67,8 +67,10 @@ fn test_camera_bubble() {
 
 #[test]
 fn test_cursor_activity() {
-    let mut c = SyntheticCursor::default();
-    c.mode = CursorMode::OnActivity;
+    let mut c = SyntheticCursor {
+        mode: CursorMode::OnActivity,
+        ..Default::default()
+    };
     c.move_to(0.5, 0.5, 1.0);
     assert!(c.visible_at(1.2));
     assert!(!c.visible_at(3.0));
