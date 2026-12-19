@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tools-reel-maintenance
-description: Maintain SigmaOS-tools-reel (system): SigmaOS Tools omareel - Screen recording engine (AaryanSinghChauhan09/omareel parity)
+description: "Maintain SigmaOS-tools-reel (system): SigmaOS Tools omareel - Screen recording engine (AaryanSinghChauhan09/omareel parity)"
 ---
 
 # SigmaOS-tools-reel Maintenance & Parity Skill
