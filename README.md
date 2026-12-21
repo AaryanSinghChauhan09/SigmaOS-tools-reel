@@ -6,6 +6,33 @@
 - **Tests:** `tests/` present
 - **Provides:** `timeline-model`, `zoom-keyframes`, `ffmpeg-render-plan`
 
+## CLI
+
+```
+sigmaos-tools-reel — screen recording editor (render-plan front-end)
+
+USAGE:
+  sigmaos-tools-reel plan <screen> [camera] [audio] -o <out> [options]
+  sigmaos-tools-reel summary <screen> [camera] [audio]
+  sigmaos-tools-reel autozoom <activity.csv> [--level Z]
+
+PLAN OPTIONS:
+  -o, --output <file>     Output file (default: out.mp4)
+  --width <px>            Output width (default: 1920)
+  --height <px>           Output height (default: 1080)
+  --fps <n>               Output fps (default: 60)
+  --duration <sec>        Clip duration (default: 30)
+  --in-point <sec>        Source in-point (default: 0)
+  --no-camera             Omit camera bubble overlay
+  --camera-pos <corner>   top-left|top-right|bottom-left|bottom-right
+  --zoom <t:cx,cy,z>      Zoom keyframe, e.g. 5.0:0.5,0.4,2.0 (repeatable)
+  --json                  Print the plan as JSON-ish summary
+
+SUMMARY prints the timeline summary JSON for the given clips.
+AUTOZOOM reads CSV lines 'time,x,y' (normalized coords) and prints
+zoom keyframes as 'time cx cy zoom' rows.
+```
+
 ## Next milestone
 
 Hardware and runtime integration
