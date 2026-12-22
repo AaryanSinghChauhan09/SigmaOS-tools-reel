@@ -4,7 +4,7 @@ SigmaOS Tools omareel - Screen recording engine (AaryanSinghChauhan09/omareel pa
 
 ## Component contract
 
-- **Provides:** timeline-model, zoom-keyframes, ffmpeg-render-plan
+- **Provides:** `timeline-model`, `zoom-keyframes`, `ffmpeg-render-plan`
 - **Maturity:** Implemented
 - **Language:** rust
 
