@@ -1,6 +1,6 @@
 # SigmaOS-tools-reel Component Wiki
 
-SigmaOS Tools omareel - Screen recording engine (AaryanSinghChauhan09/omareel parity)
+Screen recording engine (AaryanSinghChauhan09/omareel parity)
 
 ## Component contract
 

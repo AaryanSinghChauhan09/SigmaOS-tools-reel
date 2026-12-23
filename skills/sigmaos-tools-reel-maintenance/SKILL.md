@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-tools-reel` code, tests, manifests, o
 |-------|-------|
 | **Name** | `SigmaOS-tools-reel` |
 | **Kebab** | `tools-reel` |
-| **Description** | SigmaOS Tools omareel - Screen recording engine (AaryanSinghChauhan09/omareel parity) |
+| **Description** | Screen recording engine (AaryanSinghChauhan09/omareel parity) |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | Utilities |

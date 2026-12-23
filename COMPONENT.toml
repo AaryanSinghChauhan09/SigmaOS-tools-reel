@@ -3,7 +3,7 @@ name = "SigmaOS-tools-reel"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools omareel - Screen recording engine (AaryanSinghChauhan09/omareel parity)"
+description = "Screen recording engine (AaryanSinghChauhan09/omareel parity)"
 license = "GPL-3.0-or-later"
 upstream = ["https://github.com/AaryanSinghChauhan09/omareel"]
 

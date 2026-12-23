@@ -3,7 +3,7 @@ name = "sigmaos-tools-reel"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS Tools omareel - Screen recording engine (AaryanSinghChauhan09/omareel parity)"
+description = "Screen recording engine (AaryanSinghChauhan09/omareel parity)"
 
 [lib]
 name = "sigmaos_tools_reel"

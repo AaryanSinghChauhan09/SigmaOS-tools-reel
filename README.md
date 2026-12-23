@@ -1,6 +1,6 @@
 # SigmaOS-tools-reel
 
-- **Description:** SigmaOS Tools omareel - Screen recording engine (AaryanSinghChauhan09/omareel parity)
+- **Description:** Screen recording engine (AaryanSinghChauhan09/omareel parity)
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 10 source file(s), ~1378 non-empty LOC
 - **Tests:** `tests/` present
